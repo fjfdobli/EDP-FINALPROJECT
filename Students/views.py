@@ -6,11 +6,6 @@ from .models import Student
 from .forms import StudentForm
 
 
-def studentList(request):
-    students = Student.objects.all()
-    context = {'students': students}
-    return render(request, 'students/list.html', context)
-
 def addStudent(request):
     if request.method == 'POST':
         form = StudentForm(request.POST)

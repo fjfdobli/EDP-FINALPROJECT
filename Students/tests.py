@@ -56,3 +56,23 @@ class GenderMigrationTests(TransactionTestCase):
         self.assertGreaterEqual(field.max_length, len("Female"))
         student = Student(firstName="Ana", lastName="Cruz", course="BS-IT", gender="Female", age=20)
         student.full_clean()
+
+
+class StudentListFilterTests(TestCase):
+    def setUp(self):
+        Student.objects.create(firstName="Ana", lastName="Cruz", course="BS-IT", gender="Female", age=20)
+        Student.objects.create(firstName="Ben", lastName="Reyes", course="BS-CS", gender="Male", age=25)
+
+    def names(self, **params):
+        response = self.client.get(reverse("studentList"), params)
+        return sorted(str(s) for s in response.context["students"])
+
+    def test_no_filter_lists_everyone(self):
+        self.assertEqual(self.names(), ["Ana Cruz", "Ben Reyes"])
+
+    def test_filters_by_name_gender_course_and_age(self):
+        self.assertEqual(self.names(name="reyes"), ["Ben Reyes"])
+        self.assertEqual(self.names(gender="Female"), ["Ana Cruz"])
+        self.assertEqual(self.names(course="BS-CS"), ["Ben Reyes"])
+        self.assertEqual(self.names(minAge="21"), ["Ben Reyes"])
+        self.assertEqual(self.names(maxAge="21"), ["Ana Cruz"])

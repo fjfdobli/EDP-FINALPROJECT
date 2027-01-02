@@ -12,19 +12,19 @@ A Django web app to add, list, filter, edit and delete student records.
 
 ## Built with
 
-- Python and Django 5.0
+- Python and Django 5.2 (the project was generated with Django 5.0)
 - SQLite
 - HTML templates styled with Tailwind CSS from a CDN
 
 ## How to run it locally
 
 1. Install Python 3.
-2. Install Django (there is no requirements file):
+2. Install the dependencies from `requirements.txt`:
 
    ```
    python -m venv venv
    venv\Scripts\activate
-   pip install django
+   pip install -r requirements.txt
    ```
 
    On macOS or Linux, activate with `source venv/bin/activate`.
@@ -54,6 +54,7 @@ The settings read these environment variables, so nothing secret or machine-spec
 ## Project structure
 
 - `manage.py`: Django command line entry point
+- `requirements.txt`: Python dependencies
 - `FINALPROJECT/`: settings and root URLs
 - `Students/`: the student app
   - `models.py`: the `Student` model

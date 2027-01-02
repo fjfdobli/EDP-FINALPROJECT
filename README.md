@@ -37,7 +37,9 @@ A Django web app to add, list, filter, edit and delete student records.
 
 4. Open http://127.0.0.1:8000/.
 
-The database is SQLite. `python manage.py migrate` creates `db.sqlite3` at the repository root, and git ignores it. The views load templates as `Students/...` while the folder is `Students/templates/students/`. This works on Windows and macOS. On Linux, rename `Students/templates/students/` to `Students/templates/Students/` so the paths match.
+The database is SQLite. `python manage.py migrate` creates `db.sqlite3` at the repository root, and git ignores it.
+
+Run the tests with `python manage.py test`.
 
 ## Project structure
 

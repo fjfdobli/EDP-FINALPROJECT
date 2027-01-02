@@ -9,7 +9,7 @@ from .forms import StudentForm
 def studentList(request):
     students = Student.objects.all()
     context = {'students': students}
-    return render(request, 'Students/list.html', context)
+    return render(request, 'students/list.html', context)
 
 def addStudent(request):
     if request.method == 'POST':
@@ -20,7 +20,7 @@ def addStudent(request):
     else:
         form = StudentForm()
     context = {'form': form}
-    return render(request, 'Students/add.html', context)
+    return render(request, 'students/add.html', context)
 
 def updateStudent(request, student_id):
     student = get_object_or_404(Student, pk=student_id)
@@ -34,7 +34,7 @@ def updateStudent(request, student_id):
         form = StudentForm(instance=student)  
 
     context = {'form': form, 'student': student}
-    return render(request, 'Students/add.html', context)
+    return render(request, 'students/add.html', context)
 
 
 def deleteStudent(request, student_id):
@@ -73,4 +73,4 @@ def studentList(request):
         students = students.filter(age__lte=max_age)
 
     context = {'students': students}
-    return render(request, 'Students/list.html', context)
+    return render(request, 'students/list.html', context)
